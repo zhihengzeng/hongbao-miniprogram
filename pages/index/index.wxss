@@ -1,0 +1,258 @@
+/**index.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.container {
+  padding: 20rpx;
+  padding-top: 140rpx;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  justify-content: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.draw-count {
+  font-size: 32rpx;
+  color: #333;
+}
+
+.main-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.packets-grid {
+  width: 650rpx;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 10rpx;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.packet {
+  width: 190rpx;
+  height: 190rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* background: #fff4f4; */
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.packet image {
+  width: 180rpx;
+  height: 180rpx;
+  object-fit: contain;
+}
+
+.remaining-count {
+  position: absolute;
+  right: 40rpx;
+  top: 50%;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.footer {
+  width: 100%;
+  padding: 200rpx 0;
+  display: flex;
+  justify-content: center;
+}
+
+.draw-btn {
+  width: 300rpx !important;
+  height: 80rpx !important;
+  line-height: 80rpx !important;
+  background: #ff4d4f !important;
+  color: white !important;
+  border-radius: 40rpx !important;
+  font-size: 32rpx !important;
+  border: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.get-draws-btn {
+  width: 300rpx !important;
+  height: 80rpx !important;
+  line-height: 80rpx !important;
+  background: #52c41a !important;
+  color: white !important;
+  border-radius: 40rpx !important;
+  font-size: 32rpx !important;
+  border: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.get-draws-btn.disabled {
+  background: #ccc !important;
+  color: #999 !important;
+}
+
+.dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.dialog-content {
+  width: 80%;
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.dialog-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.dialog-question {
+  font-size: 32rpx;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.dialog-hint {
+  font-size: 32rpx;
+  margin-bottom: 30rpx;
+  color: #666;
+}
+
+.dialog-input {
+  width: 90%;
+  height: 80rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  margin: 0 auto 30rpx;
+  font-size: 32rpx;
+  display: block;
+}
+
+.packet-amount {
+  font-size: 36rpx;
+  color: #ff4d4f;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.packet-code {
+  font-size: 32rpx;
+  color: #333;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 60rpx;
+}
+
+.dialog-btn {
+  min-width: 140rpx;
+  padding: 0 20rpx;
+  height: 80rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+}
+
+.dialog-btn.cancel {
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #dddddd;
+}
+
+.dialog-btn.confirm {
+  background: #999999;
+  color: white;
+}
+
+.packet-dialog-btn {
+  min-width: 140rpx;
+  padding: 0 20rpx;
+  height: 80rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+}
+
+.packet-dialog-btn.back {
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #dddddd;
+}
+
+.packet-dialog-btn.copy {
+  background: #999999;
+  color: white;
+}
+
+.packet-tip {
+  font-size: 24rpx;
+  color: #999999;
+  text-align: center;
+  margin: 20rpx 0 30rpx;
+}
+
+.grid-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.packet.highlight {
+  transform: scale(1.1);
+  box-shadow: 0 0 20rpx rgba(255, 0, 0, 0.5);
+  background: #ffe4e1;
+}
+
+.packet.opened {
+  opacity: 0.2;
+}

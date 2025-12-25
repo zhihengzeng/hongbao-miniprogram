@@ -1,0 +1,80 @@
+<!--index.wxml-->
+<navigation-bar title="新年红包抽奖 💕" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container" wx:if="{{!isLoading}}">
+    <view class="header">
+      <text class="draw-count">剩余大红包数量：{{remainingBigPackets}}</text>
+    </view>
+    
+    <view class="main-content">
+      <view class="grid-wrapper">
+        <view class="packets-grid">
+          <view 
+            wx:for="{{packets}}" 
+            wx:key="index"
+            class="packet {{item.status}}"
+          >
+            <image 
+              src="../../images/packet.png" 
+              mode="aspectFit"
+              binderror="imageError"
+              bindload="imageLoad"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="footer">
+      <block wx:if="{{remainingDraws > 0}}">
+        <button 
+          class="draw-btn" 
+          bindtap="startDraw" 
+          disabled="{{isDrawing}}"
+        >
+          开始抽奖({{remainingDraws}})
+        </button>
+      </block>
+      <block wx:else>
+        <button 
+          class="get-draws-btn {{!canGetMoreDraws ? 'disabled' : ''}}" 
+          bindtap="showGetDrawsDialog"
+          disabled="{{!canGetMoreDraws}}"
+        >
+          {{canGetMoreDraws ? '获取抽奖次数' : '暂无可用问题'}}
+        </button>
+      </block>
+    </view>
+  </view>
+</scroll-view>
+
+<!-- 问题弹窗 -->
+<view class="dialog-mask" wx:if="{{showQuestionDialog}}">
+  <view class="dialog-content">
+    <view class="dialog-title">回答问题</view>
+    <view class="dialog-question">{{currentQuestion}}</view>
+    <view class="dialog-hint">提示：{{currentHint}}</view>
+    <input class="dialog-input" 
+           placeholder="请输入答案" 
+           bindinput="handleInput"
+           value="{{userInput}}"/>
+    <view class="dialog-buttons">
+      <view class="dialog-btn cancel" bindtap="closeQuestionDialog">取消</view>
+      <view class="dialog-btn confirm" bindtap="handleConfirm">确定</view>
+    </view>
+  </view>
+</view>
+
+<!-- 红包弹窗 -->
+<view class="dialog-mask" wx:if="{{showPacketDialog}}">
+  <view class="dialog-content">
+    <view class="dialog-title">恭喜</view>
+    <view class="packet-amount">金额：{{currentAmount}}元</view>
+    <view class="packet-code">口令：{{currentCode}}</view>
+    <view class="packet-tip">快复制口令去支付宝兑换红包吧！</view>
+    <view class="dialog-buttons">
+      <view class="packet-dialog-btn back" bindtap="closePacketDialog">返回</view>
+      <view class="packet-dialog-btn copy" bindtap="copyCode">复制口令</view>
+    </view>
+  </view>
+</view>
